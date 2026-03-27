@@ -1,19 +1,37 @@
 # StudyTrack
 
-A native Android app for tracking weekly study progress, built with Kotlin and Jetpack Compose.
+> A clean, native Android app for turning your weekly study plans into actionable daily checklists — with home screen widgets, progress tracking, and morning reminders.
+
+---
+
+## What it does
+
+You paste a plain-text weekly plan (from ChatGPT, Claude, Notion, or anywhere), and StudyTrack parses it automatically into a structured day-by-day checklist. Tick off tasks as you go, track your weekly completion rate, and get a morning reminder with how many tasks are left for the day.
+
+No accounts. No syncing. Everything stays on your device.
+
+---
 
 ## Features
 
-- **Paste & Parse** — paste a plain-text weekly plan (from ChatGPT, Claude, or anywhere) and it auto-parses into a day-by-day checklist
-- **Task Tracking** — tick off tasks as you complete them; progress updates in real time
-- **Today View** — focused view of just today's tasks
-- **Weekly Progress** — see completion percentage across the whole week
-- **History** — browse past weekly plans
-- **Home Screen Widgets** — two resizable widgets:
-  - *Today Widget* — shows today's tasks with tappable checkboxes
-  - *Week Progress Widget* — shows the week's overall completion percentage
-- **Daily Notifications** — morning reminder with today's remaining task count
-- **Settings** — configure reminder time, enable/disable notifications
+- **Paste & Parse** — paste any plain-text weekly plan and it auto-detects days and tasks
+- **Task Checklist** — tap to complete tasks; progress updates instantly
+- **Today View** — focused view showing only today's tasks
+- **Weekly Progress** — percentage completion across the whole week
+- **History** — browse and review past weekly plans
+- **Home Screen Widgets** — two resizable widgets you can place on your home screen:
+  - *Today Widget* — shows tasks with tappable checkboxes, right from your home screen
+  - *Week Progress Widget* — shows your weekly completion at a glance
+- **Daily Reminders** — morning notification with today's remaining task count
+- **Settings** — configure reminder time, toggle notifications on/off
+
+---
+
+## Screenshots
+
+> Coming soon
+
+---
 
 ## Tech Stack
 
@@ -21,40 +39,18 @@ A native Android app for tracking weekly study progress, built with Kotlin and J
 |---|---|
 | Language | Kotlin |
 | UI | Jetpack Compose + Material 3 |
-| Architecture | MVVM |
-| DI | Hilt |
-| Database | Room |
+| Architecture | MVVM + Repository pattern |
+| Dependency Injection | Hilt |
+| Database | Room (SQLite) |
 | Preferences | DataStore |
 | Background work | WorkManager |
-| Widgets | Jetpack Glance 1.1.0 |
+| Home screen widgets | Jetpack Glance 1.1.0 |
 
-## Requirements
+**Min SDK:** Android 8.0 (API 26)
+**Target SDK:** Android 15 (API 35)
+**Tested on:** Samsung Galaxy S25+
 
-- Android 8.0+ (API 26+)
-- Tested on Samsung Galaxy S25+
-
-## Building
-
-### Prerequisites
-- JDK 17 or 21
-- Android SDK (API 35)
-- A connected Android device or emulator with USB debugging enabled
-
-### Build & Install
-
-```bash
-# Debug build and install to connected device
-.\gradlew.bat installDebug       # Windows (PowerShell)
-./gradlew installDebug           # macOS / Linux
-```
-
-### Release build
-
-```bash
-.\gradlew.bat assembleRelease
-```
-
-The APK is output to `app/build/outputs/apk/release/`.
+---
 
 ## Project Structure
 
@@ -62,50 +58,113 @@ The APK is output to `app/build/outputs/apk/release/`.
 app/src/main/java/com/studytrack/app/
 ├── data/
 │   ├── database/
-│   │   ├── dao/            # Room DAOs (WeekPlanDao, DayPlanDao, TaskItemDao)
-│   │   ├── entities/       # Room entities (WeekPlanEntity, DayPlanEntity, TaskItemEntity)
-│   │   ├── relations/      # @Relation data classes
+│   │   ├── dao/              # Room DAOs — queries for Week, Day, Task
+│   │   ├── entities/         # Room entities (WeekPlan, DayPlan, TaskItem)
+│   │   ├── relations/        # @Relation data classes for nested queries
 │   │   └── StudyTrackDatabase.kt
-│   ├── datastore/          # DataStore preferences (settings)
-│   └── repository/         # StudyRepository — single source of truth
-├── di/                     # Hilt modules + WidgetEntryPoint
+│   ├── datastore/            # DataStore — persists user settings
+│   └── repository/           # StudyRepository — single source of truth
+├── di/                       # Hilt modules + WidgetEntryPoint
 ├── domain/
-│   ├── model/              # Domain models
-│   └── parser/             # Plain-text weekly plan parser
-├── notifications/          # ReminderWorker, BootReceiver, NotificationHelper
+│   ├── model/                # Domain models used across layers
+│   └── parser/               # Regex-based plain-text plan parser
+├── notifications/            # WorkManager worker, BootReceiver, NotificationHelper
 ├── ui/
-│   ├── components/         # Reusable Compose components
-│   ├── navigation/         # NavGraph
-│   ├── screens/            # home, today, paste, history, settings
-│   └── theme/              # Color, Type, Theme
-├── widgets/                # Glance widgets (TodayWidget, WeekProgressWidget, ToggleTaskCallback)
+│   ├── components/           # Reusable Compose UI components
+│   ├── navigation/           # NavGraph
+│   ├── screens/              # home, today, paste, history, settings
+│   └── theme/                # Color palette, typography, Material 3 theme
+├── widgets/                  # Glance widgets + ToggleTaskCallback
 ├── MainActivity.kt
 └── StudyTrackApplication.kt
 ```
 
-## Widgets
+---
 
-### Adding widgets to your home screen
+## Getting Started
+
+### Prerequisites
+
+- JDK 17 or 21
+- Android SDK (API 35)
+- Android device or emulator (API 26+) with USB debugging enabled
+
+### Clone & Build
+
+```bash
+git clone https://github.com/CourageToChange/StudyTrack.git
+cd StudyTrack
+```
+
+```powershell
+# Windows (PowerShell)
+.\gradlew.bat installDebug
+```
+
+```bash
+# macOS / Linux
+./gradlew installDebug
+```
+
+The app will be built and installed directly to your connected device.
+
+### Release Build
+
+```powershell
+.\gradlew.bat assembleRelease
+```
+
+Output: `app/build/outputs/apk/release/app-release-unsigned.apk`
+
+---
+
+## How to Use
+
+### Pasting a weekly plan
+
+1. Open the app and tap **Paste Plan**
+2. Paste your plain-text weekly plan — any format works:
+   ```
+   Monday
+   - Review lecture notes
+   - Complete problem set 3
+
+   Tuesday
+   - Read chapters 4–6
+   - Watch tutorial videos
+   ```
+3. Tap **Parse** — StudyTrack detects the days and tasks automatically
+4. Tap **Save** to confirm
+
+### Home screen widgets
+
 1. Long-press an empty area of your home screen
-2. Tap **Widgets**
-3. Find **StudyTrack** in the list
-4. Choose either **Today** or **Week Progress** and drag it onto your screen
+2. Tap **Widgets** and find **StudyTrack**
+3. Choose **Today** or **Week Progress** and drag it onto your screen
+4. On the Today widget, tap individual task rows to check them off directly
 
-### Today Widget
-- Shows today's date, a progress bar, and all of today's tasks
-- Tap a task row to toggle it complete/incomplete (updates the app database instantly)
-- Tap anywhere else on the widget to open the app
+---
 
-### Week Progress Widget
-- Shows the current week range, a large completion percentage, and task count
-- Tap to open the app
+## Architecture
 
-## Version History
+StudyTrack follows standard Android MVVM:
 
-### v1.0.0
-- Initial release
-- Weekly plan paste & parse
-- Task checklist with real-time progress
-- Today / Home / History / Settings screens
-- Daily notifications via WorkManager
-- Two home screen Glance widgets with interactive task toggling
+```
+UI (Compose Screens)
+    ↕
+ViewModels (StateFlow)
+    ↕
+Repository (StudyRepository)
+    ↕
+Room Database ←→ DataStore
+```
+
+Widgets use Jetpack Glance with a Hilt `@EntryPoint` to access the repository without a ViewModel. Task toggles from the widget go through an `ActionCallback` that writes to Room and calls `updateAll()` to refresh all widget instances.
+
+Notifications use a self-rescheduling `OneTimeWorkRequest` pattern via WorkManager, which fires each morning and schedules the next one before finishing.
+
+---
+
+## License
+
+MIT License — free to use, modify, and distribute.
