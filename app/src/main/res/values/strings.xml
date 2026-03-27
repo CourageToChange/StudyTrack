@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudyTrack</string>
+    <string name="today_widget_description">Shows today\'s tasks and progress</string>
+    <string name="week_widget_description">Shows this week\'s overall progress</string>
+</resources>

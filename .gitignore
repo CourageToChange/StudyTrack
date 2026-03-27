@@ -1,0 +1,33 @@
+# Built artifacts
+*.apk
+*.aab
+*.dex
+*.class
+
+# Build directories
+build/
+app/build/
+.gradle/
+app/.gradle/
+
+# Local configuration (contains SDK path - machine-specific)
+local.properties
+app/local.properties
+
+# Android Studio / IntelliJ IDE files
+*.iml
+.idea/workspace.xml
+.idea/caches/
+.idea/libraries/
+.idea/deploymentTargetSelector.xml
+app/.idea/workspace.xml
+app/.idea/caches/
+app/.idea/migrations.xml
+app/.idea/deploymentTargetSelector.xml
+
+# Kotlin build cache
+.kotlin/
+
+# OS files
+.DS_Store
+Thumbs.db
