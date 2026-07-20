@@ -1,29 +1,29 @@
 # StudyTrack
 
-> A clean, native Android app for turning your weekly study plans into actionable daily checklists — with home screen widgets, progress tracking, and morning reminders.
-
----
+A native Android app that turns a weekly study plan into a daily checklist.
 
 ## What it does
 
-You paste a plain-text weekly plan (from ChatGPT, Claude, Notion, or anywhere), and StudyTrack parses it automatically into a structured day-by-day checklist. Tick off tasks as you go, track your weekly completion rate, and get a morning reminder with how many tasks are left for the day.
+I kept writing out weekly study plans and then never looking at them again, so I built
+something that takes the plan and puts today's bit in front of me.
 
-No accounts. No syncing. Everything stays on your device.
+You paste in a plain-text plan — wherever you wrote it, whatever shape it's in — and the
+app works out the days and the tasks by itself. Then you tick things off, it tracks how
+much of the week you've actually done, and it sends you a reminder each morning with what's
+left for the day.
 
----
+No accounts, no syncing, nothing leaves the phone.
 
 ## Features
 
-- **Paste & Parse** — paste any plain-text weekly plan and it auto-detects days and tasks
-- **Task Checklist** — tap to complete tasks; progress updates instantly
-- **Today View** — focused view showing only today's tasks
-- **Weekly Progress** — percentage completion across the whole week
-- **History** — browse and review past weekly plans
-- **Home Screen Widgets** — two resizable widgets you can place on your home screen:
-  - *Today Widget* — shows tasks with tappable checkboxes, right from your home screen
-  - *Week Progress Widget* — shows your weekly completion at a glance
-- **Daily Reminders** — morning notification with today's remaining task count
-- **Settings** — configure reminder time, toggle notifications on/off
+- Paste any plain-text weekly plan; it detects the days and tasks automatically
+- Tap to complete a task, with progress updating straight away
+- A Today view that shows only what's due now
+- Weekly completion percentage, and a history of past weeks
+- Two resizable home-screen widgets: **Today**, where you can tick tasks off without
+  opening the app, and **Week Progress** for an at-a-glance percentage
+- A morning notification with the number of tasks still outstanding
+- Settings for the reminder time, or turning notifications off entirely
 
 ---
 
